@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Before I Forget</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<header><a href="/">before i forget.</a><nav><a href="#archive">The archive</a><a href="#create">Leave a memory</a></nav></header>
+<main>
+<section class="hero"><p class="eyebrow">A COLLECTIVE MEMORY BOOK</p><h1>Before I Forget</h1><p class="subtitle">A little place for the things time cannot keep.</p><p>Draw a moment. Tell its story. Leave it here for someone else to find.</p><a class="button" href="#create">Preserve a memory</a></section>
+<section id="create"><p class="eyebrow">01 / YOUR MEMORY</p><h2>Draw what you remember.</h2><p>It doesn't have to be perfect. ;) </p>
+<form action="/submit" method="post" id="memory-form">
+<canvas id="paper" width="700" height="400" aria-label="Optional drawing canvas"></canvas>
+<div class="tools"><label>Colour <input type="color" id="colour" value="#675344"></label><label>Brush <input type="range" id="size" min="1" max="20" value="4"></label><button type="button" id="eraser">Eraser</button><button type="button" id="undo">Undo</button><button type="button" id="clear">Clear</button></div>
+<label for="memory">Before I forget, I want to remember...</label><textarea id="memory" name="memory" required maxlength="1000" placeholder="The little things..."></textarea>
+<label for="category">This memory is about</label><select id="category" name="category"><option>Childhood</option><option>Family</option><option>Friendship</option><option>Love</option><option>Home</option><option>Ordinary moments</option><option>Other</option></select>
+<input type="hidden" name="drawing" id="drawing"><p class="small">Please leave out names, addresses and other identifying details. Drawings are optional. This local prototype saves entries on your computer.</p><button class="button" type="submit">Leave this memory</button></form></section>
+<section id="archive"><p class="eyebrow">02 / THE ARCHIVE</p><h2>Little pieces of other lives.</h2><div class="gallery">{% for memory in memories %}<article>{% if memory.drawing %}<img src="{{ memory.drawing }}" alt="Drawing accompanying a memory">{% endif %}<p>{{ memory.text }}</p><small>{{ memory.category }} · Anonymous</small></article>{% else %}<p>The archive is waiting for its first memory.</p>{% endfor %}</div></section>
+</main><footer>Every memory deserves somewhere to live.</footer><script src="{{ url_for('static', filename='draw.js') }}"></script></body></html>
